@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сөре — іздеу мен сүзуді тестілеу</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#catalog" class="brand"><svg width="37" height="36" viewBox="0 0 38 36" aria-hidden="true" fill="currentColor"><path d="M1 5Q11 4 17.5 11V34Q10 27 1 28Z"/><path d="M21 11Q28 4 37 5V28Q28 27 21 34Z"/><path fill="#ce552e" d="M15 1Q23 1 29 4Q24 5 20 9Z"/></svg>Сөре</a>
+  <nav aria-label="Бөлімдер"><a href="#catalog">Каталог</a><a href="#tests">Автотесттер</a><a href="#plan">Жоспар мен ақаулар</a></nav>
+  <button class="watch" data-play="demo"><svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 2.5a1 1 0 0 1 1.5-.9l10 6.5a1 1 0 0 1 0 1.8l-10 6.5a1 1 0 0 1-1.5-.9Z"/></svg>Демонстрация</button><button class="help" title="Қалай бастаймын?" aria-label="Қалай бастаймын?" onclick="document.querySelector('dialog').showModal()"><span>?</span></button>
+</div></header>
+<main class="wrap">
+ <section id="catalog">
+  <div class="lead">
+   <div><h1>Кітаптар каталогы<span>.</span></h1></div>
+   <div class="versions" aria-label="Каталог нұсқасы" role="group">
+     <button data-v="1.0" aria-pressed="false">1.0 <span>Түзетуге дейін</span></button>
+     <button data-v="1.1" aria-pressed="true">1.1 <span>Түзетуден кейін</span></button>
+   </div>
+  </div>
+  <div id="mount"></div>
+ </section>
+ <section id="tests" hidden>
+  <div class="lead">
+   <div><p class="eyebrow">Интерфейсті тексеру</p><h1>Автотесттер</h1></div>
+   <div class="actions"><button class="outline" data-play="all">▶ 20 тестті бақылау</button><button class="primary" id="run">20 тестті іске қосу</button></div>
+  </div>
+  <p id="intro">Әр сценарий екі нұсқаның да таза көшірмесін ашып, нәтижені күтілетін мәнмен салыстырады.</p>
+  <div id="metrics" aria-live="polite" hidden></div>
+  <div class="toolbar">
+   <h2 id="nCases">Барлық сценарий</h2>
+   <div class="actions"><label><input type="checkbox" id="failed" disabled> Тек айырмашылықтар</label><button id="export" class="outline" disabled>CSV жүктеу</button></div>
+  </div>
+  <div class="tablewrap">
+   <table class="testtable"><thead><tr><th>Код</th><th>Сценарий</th><th>Түрі</th><th>1.0 нұсқасы</th><th>1.1 нұсқасы</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p class="note">Қадамдарды, күтілетін және екі нұсқаның нақты нәтижелерін көру үшін жолды ашыңыз.</p>
+ </section>
+ <section id="plan" hidden>
+  <div class="lead"><div><p class="eyebrow">№ 20 тақырып</p><h1>Жоспар мен ақаулар</h1></div><a class="primary" href="#tests">Тесттерге өту</a></div>
+  <div class="paper">
+   <h2>Мақсаты мен ауқымы</h2>
+   <p>Каталог шартқа сай кітаптардың барлығын тауып, артық кітап көрсетпейтінін тексеру. «Сөре» оқу жүйесінде төрт санатқа бөлінген 12 ойдан шығарылған кітап бар. Бағалар мен авторлар шартты түрде берілген.</p>
+   <h2>Жұмыс реті</h2>
+   <ol><li>Каталогты JavaScript қосылған браузерде ашыңыз. Сүзгісіз 12 кітап көрінуі керек. Деректер бетке енгізілген, интернет қажет емес.</li>
+    <li>«Автотесттер» бөлімінде екі нұсқаға бірдей 20 сценарийді іске қосыңыз. Айырмашылықтарды тиісті жолдағы батырмалар арқылы қолмен тексеріңіз.</li>
+    <li>Кітап нөмірлерін, ретін, санауышты, хабарларды және тазартылған өрістерді салыстырыңыз. Күтілетін нәтижелер іздеу алгоритмінен бөлек берілген. Айырмашылық болса, CSV файлын сақтап, себебін анықтаңыз.</li>
+    <li>1.1 нұсқасын қабылдау шарты — 20 тесттің бәрі сәтті өтіп, екі ақау да қайталанбауы керек. Жүктеме, сервер мен басқа браузерлердің жұмысы тексерілмейді.</li></ol>
+   <h2>Талаптар</h2><div id="rules"></div>
+   <h2>Әдістер мен архитектура</h2>
+   <p>Қара жәшік әдісі сырттан көрінетін нәтижені тексереді. Эквиваленттік кластар жарамды және қате бағаларды ажыратады. Шекаралық мәндер үшін 4 999, 5 000 және 5 001 ₸ тұратын кітаптарды салыстырамыз. Сүзгілерді бірге қолданып, әр шарттың әсерін тексереміз.</p>
+   <p>Форма деректерін қабылдайтын функция — <code>selectBooks</code>. Ол бағаны тексеріп, массивтен кітаптарды таңдайды. Браузер карточкаларды, санауыш пен хабарды көрсетеді. Әр тест үшін жеке форма жасалады. Скрипт оған дерек енгізіп, оқиғаларды іске қосады да, нәтижені бет элементтерінен оқиды.</p>
+   <h2 id="bugs">Екі оқу ақауы</h2>
+   <p>1.0 нұсқасына екі ақау әдейі енгізілді. 1.1 нұсқасында екеуі де түзетілді. Оларды қайта тексеруге төрт сценарий арналған.</p>
+   <article><h3>D01. Іздеу әріп регистріне тәуелді</h3>
+    <p><b>Әсері жоғары.</b> 1.0 нұсқасында сүзгілерді тазартып, «PyThOn» деп жазыңыз. B01, B02 және B03 шығуы тиіс, бірақ тізім бос. «Қолда бар» белгіленгенде «ТЕСТІЛЕУ» сұрауы да B10 мен B12 кітаптарын таппайды.</p>
+    <p>Тек кітап деректері кіші әріпке ауыстырылған. Енді сұрау да солай өңделеді. Қайта тексеру үшін TC03 пен TC20 қолданылады.</p>
+    <button class="outline reproduce" data-t="2" data-version="1.0">Каталогта D01 ақауын көрсету</button></article>
+   <article><h3>D02. Бағасы жоғарғы шекке тең кітап жоғалады</h3>
+    <p><b>Әсері орташа.</b> 1.0 нұсқасында сүзгілерді тазартып, «python» деп жазыңыз. Ең жоғары бағаны 5 000 ₸ етіңіз. B01 мен B02 орнына тек B01 көрінеді. Сұрауды өшіріп, екі шекке де 5 000 ₸ қойсаңыз, B02 шықпайды.</p>
+    <p>Бұрынғы шарт <code>&lt;</code> жаңа шартқа ауысты <code>≤</code>. Қайта тексеру үшін TC10 мен TC11 қолданылады.</p>
+    <button class="outline reproduce" data-t="9" data-version="1.0">Каталогта D02 ақауын көрсету</button></article>
+   <h2>Көрсеткіштерді түсіндіру</h2>
+   <p>Сәтті тесттер үлесін есептеу үшін өткен тесттер санын орындалған тесттер санына бөліп, 100-ге көбейтеміз. Бір ақау бірнеше тестке әсер етуі мүмкін. Барлық тесттің өтуі басқа қате жоқ дегенді білдірмейді.</p>
+   <h2>Бақылау деректері</h2><div class="tablewrap"><table><thead><tr><th>ID</th><th>Атауы</th><th>Автор</th><th>Санат</th><th>Бағасы, ₸</th><th>Қолда бар</th></tr></thead><tbody id="data"></tbody></table></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">№ 20 тақырып. Іздеу және сүзу функцияларын тестілеу</footer>
+<template id="library">
+ <form class="library" autocomplete="off" novalidate>
+  <div class="search">
+   <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+   <input name="query" type="search" placeholder="Атауы немесе авторы бойынша іздеу" aria-label="Атауы немесе авторы бойынша іздеу">
+  </div>
+  <aside>
+   <div class="filterTitle"><h2>Сүзгілер</h2><button class="reset" type="button" title="Сүзгілерді тазарту"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a8.7 8.7 0 1 1 1.9 8"/></svg>Тазарту</button></div>
+   <label class="categoryLabel">Санат<select aria-label="Санат" name="category"><option value="">Барлық санат</option><option>Код</option><option>Деректер</option><option>Дизайн</option><option>Тестілеу</option></select></label>
+   <fieldset><legend>Бағасы, ₸</legend><div class="prices">
+    <label>Мин.<input name="min" inputmode="numeric" aria-label="Ең төменгі баға" placeholder="0 ₸"></label>
+    <label>Макс.<input name="max" inputmode="numeric" aria-label="Ең жоғарғы баға" placeholder="∞ ₸"></label>
+   </div></fieldset>
+   <label class="stock"><input type="checkbox" name="stock"> Қолда бар</label>
+  </aside>
+  <div class="results">
+   <div class="rhead"><h2 aria-live="polite">Табылған кітаптар <span class="count"></span></h2><span class="tag"></span></div>
+   <div class="message" role="status" hidden></div><div class="grid"></div>
+  </div>
+ </form>
+</template>
+<dialog aria-labelledby="guide">
+ <form method="dialog"><button class="close" aria-label="Жабу">×</button></form>
+ <p class="eyebrow">Орнатусыз іске қосу</p><h2 id="guide">Каталогты қалай тексереміз?</h2>
+ <p>HTML файлын браузерде ашыңыз. Барлық дерек компьютерде қалады.</p>
+ <ol><li>Каталог нұсқасын таңдаңыз — <b>1.0</b>. Ізделетін сөз — <b>python</b> . «Макс.» өрісіне енгізіңіз — <b>5000</b>. Бір кітап көрінеді.</li><li>Келесі нұсқаға ауысыңыз — <b>1.1</b>. Енді бағасы дәл 5 000 ₸ болатын екінші кітап та көрінеді.</li><li>«Автотесттер» бөлімінде «20 тестті іске қосу» батырмасын басыңыз. «Тек айырмашылықтар» тармағын белгілеп, TC10 жолын ашыңыз.</li></ol>
+ <p>«Жоспар мен ақаулар» бөлімінде талаптар, бақылау деректері мен қате себептері берілген.</p>
+ <button class="primary reproduce" data-t="9" data-version="1.0">Мысалды ашу</button>
+</dialog>
+<dialog id="live" aria-label="Автотест барысы">
+ <div class="control"><b>Автотест барысы</b>
+  <select id="suite" aria-label="Сценарийлер"><option value="demo">Қысқа көрсетілім · 4 тест</option><option value="all">Барлық 20 тест</option></select>
+  <select id="pace" aria-label="Жылдамдық"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
+  <button id="pause" class="primary">Кідірту</button><button id="again">Қайта бастау</button>
+  <button id="dismiss" aria-label="Жабу">×</button>
+ </div>
+ <div id="rail"></div>
+ <div class="scene"><strong id="caseName"></strong><span id="sequence"></span></div>
+ <div id="action" role="status"></div>
+ <div id="expect"></div>
+ <div class="twins"></div>
+ <div id="reason"></div>
+ <div class="liveBottom"><span id="totals"></span><button class="outline" id="report">20 тесттің есебін ашу →</button></div>
+</dialog>
+<script src="catalog.js"></script>
+<script src="cases.js"></script>
+<script src="covers.js"></script>
+<script src="app.js"></script>
+<script src="live.js"></script>
+<dialog id="detail" aria-labelledby="bookName"><form method="dialog"><button class="close" aria-label="Жабу">×</button></form><div id="bookBody"></div></dialog>
+<script src="shelf.js"></script>
+</body>
+</html>

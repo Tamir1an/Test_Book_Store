@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p dist && node build.cjs dist/index.html",
+  "outputDirectory": "dist"
+}
